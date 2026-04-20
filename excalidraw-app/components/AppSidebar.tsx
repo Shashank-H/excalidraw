@@ -1,15 +1,20 @@
 import { DefaultSidebar, Sidebar, THEME } from "@excalidraw/excalidraw";
 import {
+  brainIcon,
   messageCircleIcon,
   presentationIcon,
 } from "@excalidraw/excalidraw/components/icons";
 import { LinkButton } from "@excalidraw/excalidraw/components/LinkButton";
 import { useUIAppState } from "@excalidraw/excalidraw/context/ui-appState";
+import { useExcalidrawAPI } from "@excalidraw/excalidraw";
+
+import { SysketchPanel } from "../sysketch/components/SysketchPanel";
 
 import "./AppSidebar.scss";
 
 export const AppSidebar = () => {
   const { theme, openSidebar } = useUIAppState();
+  const excalidrawAPI = useExcalidrawAPI();
 
   return (
     <DefaultSidebar>
@@ -25,6 +30,12 @@ export const AppSidebar = () => {
           style={{ opacity: openSidebar?.tab === "presentation" ? 1 : 0.4 }}
         >
           {presentationIcon}
+        </Sidebar.TabTrigger>
+        <Sidebar.TabTrigger
+          tab="sysketch"
+          style={{ opacity: openSidebar?.tab === "sysketch" ? 1 : 0.4 }}
+        >
+          {brainIcon}
         </Sidebar.TabTrigger>
       </DefaultSidebar.TabTriggers>
       <Sidebar.Tab tab="comments">
@@ -73,6 +84,10 @@ export const AppSidebar = () => {
             Sign up now
           </LinkButton>
         </div>
+      </Sidebar.Tab>
+
+      <Sidebar.Tab tab="sysketch">
+        {excalidrawAPI ? <SysketchPanel excalidrawAPI={excalidrawAPI} /> : null}
       </Sidebar.Tab>
     </DefaultSidebar>
   );

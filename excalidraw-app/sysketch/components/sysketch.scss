@@ -1,0 +1,66 @@
+.sysketch-panel {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    background: var(--color-surface-lowest);
+    color: var(--color-text-primary);
+    padding: 0.45rem 0.55rem;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1rem;
+  }
+}
+
+.sysketch-title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.sysketch-settings {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.sysketch-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+.sysketch-feedback h3,
+.sysketch-feedback p {
+  margin: 0;
+}
+
+.sysketch-feedback {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.sysketch-error {
+  color: var(--color-danger);
+  white-space: pre-wrap;
+}
+
+.sysketch-link {
+  all: unset;
+  cursor: pointer;
+  color: var(--color-text-primary);
+}
